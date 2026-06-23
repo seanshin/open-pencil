@@ -316,10 +316,10 @@ export const AI_PROVIDERS: AIProviderDef[] = [
     name: 'Weve (Ollama)',
     keyPlaceholder: 'sk-…',
     keyURL: 'https://weve.io.kr',
-    defaultModel: 'qwen2.5:7b',
+    defaultModel: 'qwen2.5:14b',
     models: [
-      { id: 'qwen2.5:7b', name: 'Qwen2.5 7B', tag: '권장·32K·GPU' },
-      { id: 'qwen2.5:14b', name: 'Qwen2.5 14B', tag: '고품질' }
+      { id: 'qwen2.5:14b', name: 'Qwen2.5 14B', tag: '권장·고품질' },
+      { id: 'qwen2.5:7b', name: 'Qwen2.5 7B', tag: '빠름·32K' }
     ]
   },
   {
