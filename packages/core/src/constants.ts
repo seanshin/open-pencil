@@ -181,6 +181,7 @@ export type AIProviderID =
   | 'openai-compatible'
   | 'zai'
   | 'minimax'
+  | 'weve'
   | 'anthropic-compatible'
   | `acp:${ACPAgentID}`
 
@@ -308,6 +309,17 @@ export const AI_PROVIDERS: AIProviderDef[] = [
       { id: 'MiniMax-M2.1', name: 'MiniMax-M2.1' },
       { id: 'MiniMax-M2.1-highspeed', name: 'MiniMax-M2.1 Highspeed', tag: 'Fast' },
       { id: 'MiniMax-M2', name: 'MiniMax-M2' }
+    ]
+  },
+  {
+    id: 'weve',
+    name: 'Weve (Ollama)',
+    keyPlaceholder: 'sk-…',
+    keyURL: 'https://weve.io.kr',
+    defaultModel: 'qwen2.5:7b',
+    models: [
+      { id: 'qwen2.5:7b', name: 'Qwen2.5 7B', tag: '권장·32K·GPU' },
+      { id: 'qwen2.5:14b', name: 'Qwen2.5 14B', tag: '고품질' }
     ]
   },
   {

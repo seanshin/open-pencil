@@ -7,8 +7,17 @@ import { ACP_AGENTS } from '@open-pencil/core/constants'
 import type { ACPAgentID, AIProviderID } from '@open-pencil/core/constants'
 
 import { createLanguageModel, resolveLanguageModelID } from '@/app/ai/chat/model'
+import COMPACT_SYSTEM_PROMPT from '@/app/ai/chat/system-prompt-compact.md?raw'
 import SYSTEM_PROMPT from '@/app/ai/chat/system-prompt.md?raw'
 import { MAX_AGENT_STEPS, createAITools, recordStepUsage, resetRunSteps } from '@/app/ai/tools'
+
+// Smaller local models (e.g. Ollama via Weve) mimic the full prompt's inline JSX
+// examples as text instead of calling tools. Give them a compact, tool-forcing prompt.
+const COMPACT_PROMPT_PROVIDERS = new Set<AIProviderID>(['weve'])
+
+function systemPromptFor(providerID: AIProviderID): string {
+  return COMPACT_PROMPT_PROVIDERS.has(providerID) ? COMPACT_SYSTEM_PROMPT : SYSTEM_PROMPT
+}
 import type { getActiveEditorStore } from '@/app/editor/active-store'
 
 type EditorStore = ReturnType<typeof getActiveEditorStore>
@@ -84,7 +93,7 @@ export function createToolLoopTransport({
       customBaseURL,
       customAPIType
     }),
-    instructions: SYSTEM_PROMPT,
+    instructions: systemPromptFor(providerID),
     tools,
     stopWhen: stepCountIs(MAX_AGENT_STEPS),
     maxOutputTokens,

@@ -71,6 +71,13 @@ export function createLanguageModel(config: ModelConfig): LanguageModel {
       })
       return minimax.chat(effectiveModelID)
     }
+    case 'weve': {
+      const weve = createOpenAI({
+        apiKey: config.apiKey,
+        baseURL: 'https://weve.io.kr/ollama/v1'
+      })
+      return weve.chat(effectiveModelID)
+    }
     case 'openai-compatible': {
       const custom = createOpenAI({
         apiKey: config.apiKey,
